@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Bouzidi — Consultant QSE/RSE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #1a2e44;
+  --navy-light: #243d57;
+  --dz-green: #006233;
+  --dz-green-light: #008045;
+  --gold: #c9a84c;
+  --gold-light: #e8c87a;
+  --cream: #f5f0e8;
+  --text: #e8e4dc;
+  --text-muted: #8fa3b1;
+  --accent: #c9a84c;
+  --red: #d21034;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ─────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(13,27,42,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.nav-logo span { color: var(--text-muted); font-weight: 300; font-size: 0.85rem; display: block; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,98,51,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+}
+
+.dz-stripe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--dz-green) 50%, white 50%);
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 5rem 5rem 7rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-flag {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.flag-bar {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+}
+.flag-bar.green { background: var(--dz-green); }
+.flag-bar.white { background: rgba(255,255,255,0.5); }
+
+.hero-flag span {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title strong {
+  font-weight: 700;
+  display: block;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  max-width: 480px;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.hero-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+
+.cert-badge {
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.8rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.2s forwards;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.85rem 2.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-outline {
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold);
+  padding: 0.85rem 2.2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+.hero-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 5rem 5rem 3rem;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.stat-card {
+  background: rgba(26,46,68,0.6);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 2rem 1.8rem;
+  border-radius: 4px;
+  opacity: 0;
+  animation: fadeUp 0.8s forwards;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.stat-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+.stat-card:nth-child(1) { animation-delay: 0.5s; }
+.stat-card:nth-child(2) { animation-delay: 0.7s; }
+.stat-card:nth-child(3) { animation-delay: 0.9s; }
+.stat-card:nth-child(4) { animation-delay: 1.1s; }
+.stat-card.wide { grid-column: 1 / -1; }
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.stat-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+/* ── SECTIONS ────────────────────────── */
+section { padding: 7rem 7rem; }
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  color: var(--cream);
+}
+
+/* ── ABOUT ───────────────────────────── */
+#about {
+  background: var(--navy-mid);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.about-text p strong { color: var(--cream); font-weight: 500; }
+
+.about-vision {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+  border-left: 3px solid var(--dz-green);
+  padding-left: 2rem;
+  margin: 2.5rem 0;
+}
+
+.about-right {}
+
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.cert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(13,27,42,0.6);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 4px;
+  transition: border-color 0.3s;
+}
+.cert-item:hover { border-color: rgba(201,168,76,0.3); }
+
+.cert-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.cert-icon.blue { background: rgba(43,84,122,0.4); }
+.cert-icon.green { background: rgba(0,98,51,0.3); }
+.cert-icon.gold { background: rgba(201,168,76,0.2); }
+
+.cert-info h4 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+.cert-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ── EXPERTISE ───────────────────────── */
+#expertise {
+  background: var(--navy);
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.expertise-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 2.5rem 2rem;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: default;
+}
+.expertise-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.expertise-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.3); }
+.expertise-card:hover::before { transform: scaleX(1); }
+
+.expertise-card.green::before { background: var(--dz-green); }
+.expertise-card.red::before { background: var(--red); }
+
+.expertise-emoji {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.expertise-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+
+.expertise-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+}
+
+/* ── PUBLICATIONS ────────────────────── */
+#publications {
+  background: var(--navy-mid);
+}
+
+.publications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+.book-card {
+  background: var(--navy);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.book-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); border-color: rgba(201,168,76,0.4); }
+
+.book-cover {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.book-card:nth-child(1) .book-cover { background: linear-gradient(135deg, #0d2a1a 0%, #006233 100%); }
+.book-card:nth-child(2) .book-cover { background: linear-gradient(135deg, #1a0d2a 0%, #4a1a6b 100%); }
+.book-card:nth-child(3) .book-cover { background: linear-gradient(135deg, #1a1a0d 0%, #4a3d10 100%); }
+
+.book-cover-text {
+  text-align: center;
+  padding: 1.5rem;
+}
+.book-cover-text .book-title-cover {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.book-cover-text .book-subtitle-cover {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.05em;
+}
+
+.book-info { padding: 1.8rem; }
+.book-info .book-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+}
+.book-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+.book-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+.book-isbn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba(201,168,76,0.5);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 0.8rem;
+}
+
+/* ── PROJETS ─────────────────────────── */
+#projets {
+  background: var(--navy);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+.project-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.project-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+
+.project-header {
+  padding: 2.5rem 2.5rem 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.project-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2px;
+}
+.badge-active { background: rgba(0,98,51,0.25); color: #4caf7d; border: 1px solid rgba(0,98,51,0.4); }
+.badge-launch { background: rgba(201,168,76,0.2); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); }
+
+.project-emoji { font-size: 2.5rem; }
+
+.project-body { padding: 1.5rem 2.5rem 2.5rem; }
+.project-body h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.project-body .project-sub {
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+.project-body p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+}
+
+.project-secondary { grid-column: 2; display: flex; flex-direction: column; gap: 2rem; }
+
+.project-small {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  padding: 2rem;
+  flex: 1;
+  transition: all 0.4s;
+}
+.project-small:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+.project-small .project-emoji { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+.project-small h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+}
+.project-small p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ── SERVICES ────────────────────────── */
+#services {
+  background: var(--navy-mid);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.service-card {
+  background: var(--navy);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  transition: all 0.4s;
+  position: relative;
+}
+.service-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.25); }
+
+.service-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.service-price span { font-size: 1rem; font-weight: 300; color: var(--text-muted); }
+.service-price-dz {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-family: 'DM Mono', monospace;
+}
+
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+}
+
+.service-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.service-includes { list-style: none; }
+.service-includes li {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.4rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.service-includes li::before {
+  content: '—';
+  color: var(--gold);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+/* ── CONTACT ─────────────────────────── */
+#contact {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.contact-lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+  margin-bottom: 2.5rem;
+}
+
+.contact-channels { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s;
+}
+.contact-item:hover { border-color: rgba(201,168,76,0.4); transform: translateX(4px); }
+
+.contact-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.contact-item-text h4 { font-size: 0.82rem; color: var(--cream); font-weight: 500; margin-bottom: 0.2rem; }
+.contact-item-text p { font-size: 0.78rem; color: var(--gold); font-family: 'DM Mono', monospace; }
+
+.contact-right {}
+
+.markets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.market-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 1.8rem;
+}
+
+.market-flag { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.market-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+}
+.market-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ── FOOTER ──────────────────────────── */
+footer {
+  background: #080f18;
+  padding: 3rem 7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+.footer-left {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+.footer-left span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+.footer-dz {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.dz-mini {
+  display: flex;
+  height: 16px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.dz-mini div { width: 12px; }
+.dz-mini .g { background: var(--dz-green); }
+.dz-mini .w { background: white; }
+
+/* ── ANIMATIONS ──────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── DIVIDER ─────────────────────────── */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 7rem;
+  opacity: 0.2;
+}
+
+/* ── RESPONSIVE ──────────────────────── */
+@media (max-width: 1100px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 8rem 4rem 5rem; }
+  #about, #contact { grid-template-columns: 1fr; }
+  .expertise-grid, .publications-grid, .services-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-secondary { flex-direction: row; }
+  section { padding: 5rem 4rem; }
+  .gold-divider { margin: 0 4rem; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Mohammed Bouzidi
+    <span>Consultant QSE / RSE</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="dz-stripe"></div>
+
+  <div class="hero-left">
+    <div class="hero-flag">
+      <div class="flag-bar green"></div>
+      <div class="flag-bar white"></div>
+      <span>Franco-Algérien — Grenoble, France</span>
+    </div>
+
+    <h1 class="hero-title">
+      Mohammed<br>
+      <strong>Bouzidi</strong>
+    </h1>
+
+    <p class="hero-subtitle">Consultant QSE / RSE &nbsp;·&nbsp; Formateur &nbsp;·&nbsp; Auteur</p>
+
+    <p class="hero-tagline">
+      "La RSE ne doit pas être une contrainte ni une vitrine,<br>
+      mais une culture d'entreprise porteuse de sens,<br>
+      de résilience et de performance durable."
+    </p>
+
+    <div class="hero-certs">
+      <span class="cert-badge">🇺🇳 ONU Certifié</span>
+      <span class="cert-badge">🌍 Banque Mondiale</span>
+      <span class="cert-badge">⚙️ ISO 9001·14001·45001</span>
+      <span class="cert-badge">🛡️ INRS SST</span>
+      <span class="cert-badge">🎓 Référent RSE MBS</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Me contacter</a>
+      <a href="#services" class="btn-outline">Programme SMI Algérie</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">🇩🇿</span>
+        <div class="stat-number">2</div>
+        <div class="stat-label">Marchés<br>France & Algérie</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📚</span>
+        <div class="stat-number">3</div>
+        <div class="stat-label">Ouvrages<br>Publiés</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🏆</span>
+        <div class="stat-number">8</div>
+        <div class="stat-label">Certifications<br>Internationales</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⚡</span>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Livraison<br>En Ligne</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <p class="section-label">À propos</p>
+    <h2 class="section-title">Expert franco-algérien<br>du management responsable</h2>
+
+    <p>Consultant et formateur spécialisé en <strong>Qualité, Sécurité, Environnement (QSE)</strong> et en <strong>Responsabilité Sociétale des Entreprises (RSE)</strong>, je travaille à la croisée du conseil stratégique, de la formation professionnelle et de l'entrepreneuriat à impact.</p>
+
+    <p>Fort de <strong>10 ans d'expérience terrain</strong> en management de la sécurité et de la qualité, j'accompagne les PME, ETI et institutions en France et en Algérie dans le déploiement de systèmes de management intégrés — du premier diagnostic jusqu'à la certification ISO.</p>
+
+    <p>Fondateur de <strong>Tassilyah Impact</strong> et créateur de la <strong>Méthode SMI Algérie</strong>, je suis l'un des rares consultants à maîtriser simultanément les exigences des normes ISO internationales et le cadre réglementaire algérien spécifique.</p>
+
+    <blockquote class="about-vision">
+      "Mon ambition est de faire de l'Algérie une référence régionale en matière de responsabilité sociétale."
+    </blockquote>
+  </div>
+
+  <div class="about-right reveal" style="animation-delay: 0.2s">
+    <p class="section-label">Certifications</p>
+
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-icon blue">🇺🇳</div>
+        <div class="cert-info">
+          <h4>Expert Production & Consommation Durable</h4>
+          <p>Nations Unies — ONU · 2025</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon blue">🌐</div>
+        <div class="cert-info">
+          <h4>Expert Villes & Changements Climatiques</h4>
+          <p>ONU-Habitat · 2025</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon blue">🏦</div>
+        <div class="cert-info">
+          <h4>Cadre Environnemental et Social</h4>
+          <p>Banque Mondiale · 2026</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon gold">⚙️</div>
+        <div class="cert-info">
+          <h4>Diplôme QHSE — ISO 9001 · 14001 · 45001</h4>
+          <p>North Consulting · 2024</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon green">🛡️</div>
+        <div class="cert-info">
+          <h4>Formateur SST Certifié</h4>
+          <p>INRS (Institut National de Recherche et de Sécurité) · 2023</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon gold">🎓</div>
+        <div class="cert-info">
+          <h4>Référent RSE</h4>
+          <p>Montpellier Business School · 2024</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon gold">🌱</div>
+        <div class="cert-info">
+          <h4>Empreinte Carbone PNVHC</h4>
+          <p>PNUD · 2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="reveal">
+    <p class="section-label">Domaines d'expertise</p>
+    <h2 class="section-title">Ce que je maîtrise<br>et ce que j'apporte</h2>
+  </div>
+
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <span class="expertise-emoji">⚙️</span>
+      <h3>Management QSE</h3>
+      <p>Déploiement de Systèmes de Management Intégrés. Diagnostic, audit interne, plan d'actions et accompagnement vers la certification ISO.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">ISO 9001</span>
+        <span class="skill-tag">ISO 14001</span>
+        <span class="skill-tag">ISO 45001</span>
+        <span class="skill-tag">Audit interne</span>
+        <span class="skill-tag">DUER/DER</span>
+        <span class="skill-tag">IANOR</span>
+      </div>
+    </div>
+
+    <div class="expertise-card green reveal" style="transition-delay: 0.1s">
+      <span class="expertise-emoji">🌱</span>
+      <h3>RSE & Impact</h3>
+      <p>Structuration de démarches RSE adaptées au contexte franco-algérien. Reporting ESG, indicateurs d'impact, label national.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">ISO 26000</span>
+        <span class="skill-tag">GRI Standards</span>
+        <span class="skill-tag">ODD</span>
+        <span class="skill-tag">ESG</span>
+        <span class="skill-tag">B Corp</span>
+        <span class="skill-tag">CSRD</span>
+      </div>
+    </div>
+
+    <div class="expertise-card reveal" style="transition-delay: 0.2s">
+      <span class="expertise-emoji">🇩🇿</span>
+      <h3>Spécialiste Algérie</h3>
+      <p>Expert de la réglementation algérienne QSE/RSE. Accompagnement des PME algériennes vers la conformité réglementaire et la certification.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Décret 91-05</span>
+        <span class="skill-tag">Loi 83-13</span>
+        <span class="skill-tag">Loi 03-10</span>
+        <span class="skill-tag">Décret 06-198</span>
+        <span class="skill-tag">CNAS/CASNOS</span>
+      </div>
+    </div>
+
+    <div class="expertise-card red reveal" style="transition-delay: 0.3s">
+      <span class="expertise-emoji">🛡️</span>
+      <h3>Sécurité au Travail</h3>
+      <p>Évaluation et prévention des risques professionnels. Formation SST. Accompagnement post-accident. Conformité inspection du travail.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">DER/DUER</span>
+        <span class="skill-tag">Formation SST</span>
+        <span class="skill-tag">Sauveteur secouriste</span>
+        <span class="skill-tag">EPI</span>
+        <span class="skill-tag">Plans prévention</span>
+      </div>
+    </div>
+
+    <div class="expertise-card reveal" style="transition-delay: 0.4s">
+      <span class="expertise-emoji">🎓</span>
+      <h3>Formation Professionnelle</h3>
+      <p>Conception et animation de formations QSE/RSE. Formateur certifié INRS. Programme SMI Algérie 100% en ligne.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Formation SST</span>
+        <span class="skill-tag">RSE entreprise</span>
+        <span class="skill-tag">ISO fondamentaux</span>
+        <span class="skill-tag">E-learning</span>
+        <span class="skill-tag">Webinaires</span>
+      </div>
+    </div>
+
+    <div class="expertise-card reveal" style="transition-delay: 0.5s">
+      <span class="expertise-emoji">💻</span>
+      <h3>Consulting Digital</h3>
+      <p>Livraison de missions 100% en ligne. Outil de pilotage Excel, Drive partagé, sessions Zoom. Méthode SMI Algérie testée et validée.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Zoom</span>
+        <span class="skill-tag">Google Drive</span>
+        <span class="skill-tag">Tableau de bord</span>
+        <span class="skill-tag">WhatsApp Business</span>
+        <span class="skill-tag">Systeme.io</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="reveal">
+    <p class="section-label">Auteur publié</p>
+    <h2 class="section-title">3 ouvrages publiés<br>chez Biblomani Algérie</h2>
+  </div>
+
+  <div class="publications-grid">
+    <div class="book-card reveal">
+      <div class="book-cover">
+        <div class="book-cover-text">
+          <div class="book-title-cover">Responsabilité Sociétale des Entreprises</div>
+          <div class="book-subtitle-cover">Kit de Démarrage</div>
+        </div>
+      </div>
+      <div class="book-info">
+        <p class="book-year">BIBLOMANI · 2025</p>
+        <h3>RSE — Kit de Démarrage</h3>
+        <p>Comprendre, structurer et lancer une démarche RSE adaptée au contexte algérien. 52 pages. Guide pratique pour dirigeants et décideurs.</p>
+        <p class="book-isbn">ISBN : 978-9969-9939-2-9 · Dépôt légal 2025/07</p>
+      </div>
+    </div>
+
+    <div class="book-card reveal" style="transition-delay: 0.15s">
+      <div class="book-cover">
+        <div class="book-cover-text">
+          <div class="book-title-cover">Oser l'Impact en Algérie</div>
+          <div class="book-subtitle-cover">Guide RSE & ESS pour PME et startups</div>
+        </div>
+      </div>
+      <div class="book-info">
+        <p class="book-year">BIBLOMANI · 2026</p>
+        <h3>Oser l'Impact en Algérie</h3>
+        <p>Guide pratique RSE et ESS pour PME et startups algériennes. 144 pages. Du diagnostic à la stratégie, du plan d'action au reporting.</p>
+        <p class="book-isbn">ISBN : 978-9969-623-53-6 · Dépôt légal 01/26</p>
+      </div>
+    </div>
+
+    <div class="book-card reveal" style="transition-delay: 0.3s">
+      <div class="book-cover">
+        <div class="book-cover-text">
+          <div class="book-title-cover">Le Manuel du Consultant QSE/RSE Algérien</div>
+          <div class="book-subtitle-cover">La Méthode SMI Algérie</div>
+        </div>
+      </div>
+      <div class="book-info">
+        <p class="book-year">BIBLOMANI · 2026 — À PARAÎTRE</p>
+        <h3>Manuel du Consultant QSE/RSE Algérien</h3>
+        <p>La Méthode SMI Algérie complète. Du diagnostic à la certification. Les 9 outils du consultant référent. Guide professionnel 200 pages.</p>
+        <p class="book-isbn">En cours de publication · Éditions Biblomani</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="reveal">
+    <p class="section-label">Projets & Initiatives</p>
+    <h2 class="section-title">Construire l'écosystème RSE<br>algérien de demain</h2>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-emoji">🚢</span>
+        <span class="project-badge badge-active">En cours — startup.dz</span>
+      </div>
+      <div class="project-body">
+        <h3>Sea-Lyah</h3>
+        <p class="project-sub">Tassilyah Impact · Technologie de dépollution portuaire</p>
+        <p>Robot catamaran autonome à énergie solaire pour la dépollution des ports algériens. Projet innovant développé sous l'égide de Tassilyah Impact, en cours de labellisation sur la plateforme startup.dz (secteur AQUATECH) et de négociation d'un contrat pilote avec le Ministère de l'Environnement algérien.</p>
+        <div class="project-tags">
+          <span class="project-tag">Technologie verte</span>
+          <span class="project-tag">Autonome</span>
+          <span class="project-tag">Énergie solaire</span>
+          <span class="project-tag">AQUATECH</span>
+          <span class="project-tag">Ministère Environnement DZ</span>
+          <span class="project-tag">Innovation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-secondary">
+      <div class="project-small reveal" style="transition-delay: 0.15s">
+        <span class="project-emoji">🏭</span>
+        <h4>Tassilyah Impact</h4>
+        <p>Startup dédiée à l'accélération de la RSE en Algérie. Mission : sensibiliser, former et outiller les acteurs économiques algériens vers un développement plus responsable.</p>
+      </div>
+      <div class="project-small reveal" style="transition-delay: 0.3s">
+        <span class="project-emoji">🏷️</span>
+        <h4>Label Al Djazaïr Al Mostadama</h4>
+        <p>Projet de label national RSE algérien. 3 niveaux progressifs : Initiateur, Engagé, Leader. Vision 2026-2030 pour une Algérie durable et responsable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <p class="section-label">Programme SMI Algérie</p>
+    <h2 class="section-title">3 formules d'accompagnement<br>100% en ligne</h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-price">1 047 <span>€</span></div>
+      <div class="service-price-dz">offre de lancement</div>
+      <h3>Essentielle</h3>
+      <p>Pour les TPE/PME qui veulent s'initier à la démarche QSE/RSE avec un accompagnement guidé et des outils clés en main.</p>
+      <ul class="service-includes">
+        <li>12 modules vidéo (3h de contenu)</li>
+        <li>Les 9 outils professionnels SMI</li>
+        <li>Templates adaptés Algérie</li>
+        <li>Session collective mensuelle</li>
+        <li>Forum communauté SMI Algérie</li>
+        <li>Accès à vie aux mises à jour</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay: 0.15s; border-color: rgba(201,168,76,0.3);">
+      <div class="service-price">2 097 <span>€</span></div>
+      <div class="service-price-dz">offre de lancement · ⭐ La plus choisie</div>
+      <h3>Accompagnée</h3>
+      <p>Pour les PME de 10 à 100 salariés qui souhaitent un accompagnement personnalisé et des livrables sur mesure.</p>
+      <ul class="service-includes">
+        <li>Tout l'Essentielle, plus :</li>
+        <li>6 sessions Zoom individuelles</li>
+        <li>Révision personnalisée des livrables</li>
+        <li>WhatsApp Business direct (24h)</li>
+        <li>Diagnostic personnalisé</li>
+        <li>Rapport de mission nominatif</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay: 0.3s">
+      <div class="service-price">3 497 <span>€</span></div>
+      <div class="service-price-dz">offre de lancement</div>
+      <h3>Premium</h3>
+      <p>Pour les ETI ou PME avec un enjeu urgent (appel d'offres, accident, audit imminent) qui veulent des résultats garantis.</p>
+      <ul class="service-includes">
+        <li>Tout l'Accompagnée, plus :</li>
+        <li>12 sessions Zoom individuelles</li>
+        <li>Engagement résultat ≥ 60%</li>
+        <li>Simulation d'audit interne ISO</li>
+        <li>Feuille de route certification IANOR</li>
+        <li>Accès illimité 12 mois</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Travaillons ensemble</h2>
+    <p class="contact-lead">
+      "Vous avez un défi QSE/RSE à relever.<br>
+      J'ai la méthode, les outils et l'expérience pour vous accompagner — en France comme en Algérie."
+    </p>
+
+    <div class="contact-channels">
+      <a class="contact-item" href="mailto:mbouzidi@gmail.com">
+        <div class="contact-icon">📧</div>
+        <div class="contact-item-text">
+          <h4>Email professionnel</h4>
+          <p>mbouzidi@gmail.com</p>
+        </div>
+      </a>
+      <a class="contact-item" href="tel:+33652898447">
+        <div class="contact-icon">📱</div>
+        <div class="contact-item-text">
+          <h4>WhatsApp Business</h4>
+          <p>+33 6 52 89 84 47</p>
+        </div>
+      </a>
+      <a class="contact-item" href="#">
+        <div class="contact-icon">📅</div>
+        <div class="contact-item-text">
+          <h4>Réserver une session découverte</h4>
+          <p>Calendly — 30 minutes gratuites</p>
+        </div>
+      </a>
+      <a class="contact-item" href="#">
+        <div class="contact-icon">💼</div>
+        <div class="contact-item-text">
+          <h4>LinkedIn</h4>
+          <p>Mohammed Bouzidi — Consultant QSE/RSE</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-right reveal" style="transition-delay: 0.2s">
+    <p class="section-label">Marchés servis</p>
+    <div class="markets-grid">
+      <div class="market-card">
+        <span class="market-flag">🇫🇷</span>
+        <h4>France</h4>
+        <p>PME industrielles 20-200 salariés. Régions Grenoble, Lyon, Paris et toute la France en ligne.</p>
+      </div>
+      <div class="market-card">
+        <span class="market-flag">🇩🇿</span>
+        <h4>Algérie</h4>
+        <p>TPE/PME algériennes. 100% en ligne depuis toutes les wilayas. Programme SMI Algérie.</p>
+      </div>
+    </div>
+
+    <div class="market-card" style="margin-top: 1.2rem">
+      <span class="market-flag">🌍</span>
+      <h4>International</h4>
+      <p>Intervention possible au Maghreb (Maroc, Tunisie) et en Afrique francophone sur demande. Missions ONU et Banque Mondiale.</p>
+    </div>
+
+    <div style="margin-top: 2rem; padding: 1.8rem; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 4px;">
+      <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">Disponibilité</p>
+      <p style="font-size: 0.85rem; color: var(--cream); line-height: 1.7;">
+        🇫🇷 France : Lun–Ven, 8h–18h (heure Paris)<br>
+        🇩🇿 Algérie : Lun–Jeu, 8h–17h (heure Alger)<br>
+        <span style="color: var(--text-muted); font-size: 0.78rem;">Réponse WhatsApp sous 24h — souvent bien avant</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    Mohammed Bouzidi
+    <span>Consultant QSE/RSE · Grenoble, France · 2026</span>
+  </div>
+  <div class="footer-dz">
+    <div class="dz-mini">
+      <div class="g"></div>
+      <div class="w"></div>
+    </div>
+    <span>"Agir pour transformer, s'engager pour durer"</span>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth nav highlight
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(8,15,24,0.97)';
+  } else {
+    nav.style.background = 'rgba(13,27,42,0.92)';
+  }
+});
+</script>
+</body>
+</html>
